@@ -1,0 +1,77 @@
+<form name=form>
+<script>
+  function proses()
+  {
+    var bagian=document.form.bagian.value;
+  if(bagian=="HRD") var gajipokok=8000000;
+  if(bagian=="Pemasaran") var gajipokok=4000000;
+  if(bagian=="Produksi") var gajipokok=3500000;
+  if(bagian=="STAFF") var gajipokok=3000000;
+  if(bagian=="OB") var gajipokok=2800000;
+
+  document.form.gajipokok.value=gajipokok;
+  var jumlahanak=document.form.anak.value;
+  var tj_anak=0.1*gajipokok*jumlahanak;
+  document.form.tj_anak.value=tj_anak;
+  var tj_lain=0;
+   
+  if(document.form.makan.checked) tj_lain=tj_lain + (0.1*gajipokok);
+  if(document.form.transport.checked) tj_lain=tj_lain + (0.15*gajipokok);
+  if(document.form.kesehatan.checked) tj_lain=tj_lain + (0.2*gajipokok);
+ 
+  document.form.tj_lain.value=tj_lain;
+  var gajitotal=gajipokok + tj_anak +tj_lain;
+  document.form.gajitotal.value=gajitotal;
+  }
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="w3.css">
+<div class="w3-container">
+
+	<div class="w3-panel w3-red">
+	  <center>
+	  <p><h1>PROGRAM GAJI PEGAWAI
+	</div>
+
+
+	<div class="w3-panel w3-blue w3-card-4">
+	  <center>
+	  <p>
+	  <table>
+		<tr><td>NAMA PEGAWAI <td><input class="w3-input" type="text" name="namaPegawai">
+		<tr><td>BAGIAN <td><select class="w3-select" type="text" name="bagian">
+		<option>HRD
+		<option>Pemasaran
+		<option>Produksi
+		<option>STAFF
+		<option>OB
+		</select>
+		<tr><td>JUMLAH ANAK<td><input class="w3-radio" type="radio" name=anak value="1">1
+		<input class="w3-radio" type="radio" name=anak value="2">2
+		<input class="w3-radio" type="radio" name=anak value="3">3
+		<tr><td>TUNJANGAN<td><input class="w3-check" type="checkbox" name=makan>MAKAN
+		<tr><td><td><input class="w3-check" type="checkbox" name=transport>TRANSPORT
+		<tr><td><td><input class="w3-check" type="checkbox" name=kesehatan>KESEHATAN
+		<tr><td colspan=2><hr>
+		<tr><td>GAJI POKOK<td><input class="w3-input" type="text" name="gajipokok">
+		<tr><td>TUNJANGAN ANAK<td><input class="w3-input" type="text" name="tj_anak">
+		<tr><td>TUNJANGAN LAIN<td><input class="w3-input" type="text" name="tj_lain">
+		<tr><td colspan=2><hr>
+		<tr><td>GAJI TOTAL<td><input class="w3-input" type="text" name="gajitotal">
+	  </table>
+	</div>
+	
+	 
+	<div class="w3-panel w3-cyan w3-card-4">
+		<center>TOMBOL
+	</div>
+	
+	
+	<div class="w3-panel w3-Gray">
+	  <center>
+	  <p>
+	  <input type="button" class="w3-button  w3-blue w3-round-xlarge" value="proses" onclick="proses()"> 
+	  <input type="button" class="w3-button  w3-red w3-round-xlarge" value="reset" onclick="reset()"> 
+	</div>
+</div>
